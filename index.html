@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUWA Enterprises | Player Cards & Team Builder</title>
+<style>
+:root{--navy:#142a49;--dark:#0e2543;--brand:#0059b3;--blue-soft:#eaf3fd;--orange:#ee6b16;--line:#dbe1e9;--panel:#edf1f6;--bg:#f4f6f9;--text:#152b48;--muted:#69788d;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:'Arial',Helvetica,sans-serif;color:var(--text);font-size:13px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #73aef0;outline-offset:2px}input,textarea,select{color:var(--text)}a{color:var(--brand)}
+.app-top{background:var(--navy);border-bottom:4px solid var(--brand);color:#fff}.app-top-inner{max-width:1510px;padding:12px 24px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo-lockup{display:flex;align-items:center;gap:16px;min-width:0}.logo-lockup img{display:block;width:146px;height:44px;object-fit:contain;background:var(--brand);border-radius:2px}.logo-lockup strong{display:block;font-size:14px;letter-spacing:1.1px}.logo-lockup span{font-size:10px;color:#b6c9df;letter-spacing:1.1px}.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.workspace{max-width:1510px;margin:auto;padding:18px 20px 34px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}.nav-list{display:flex;gap:1px;flex-wrap:wrap}.nav-item{background:transparent;border:0;padding:13px 20px;color:#61738a;font-size:13px;font-weight:800;border-bottom:3px solid transparent}.nav-item.active{border-color:var(--orange);color:var(--navy)}.save-status{font-size:11px;color:#65778d;display:flex;align-items:center;gap:6px}.status-dot{width:7px;height:7px;background:#27865b;border-radius:50%;display:inline-block}.grid-main{display:grid;grid-template-columns:224px minmax(0,1fr) 230px;align-items:start;gap:15px}.left-col,.right-col{min-width:0}.surface{background:#fff;border:1px solid #d9e0e9;border-radius:5px;box-shadow:0 2px 5px #0d234308;overflow:hidden}.side-header{background:var(--navy);color:white;padding:12px 14px;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:900;display:flex;align-items:center;justify-content:space-between}.side-inner{padding:13px}.muted{color:var(--muted)}.tiny{font-size:10px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#73849a}.small-label{font-size:11px;font-weight:800;color:#607085}.pill{display:inline-block;background:#fef2e9;color:#a35420;font-weight:800;padding:4px 7px;border-radius:3px;font-size:9px;letter-spacing:.5px;white-space:nowrap}.pill.blue{background:#e8f1fc;color:#1761a2}.pill.green{background:#e6f3ee;color:#186947}.button{background:white;border:1px solid #cfd8e4;color:var(--navy);border-radius:4px;padding:9px 12px;font-size:11px;font-weight:850;transition:background .12s}.button:hover{background:#f3f7fc}.button.primary{background:var(--brand);border-color:var(--brand);color:white}.button.primary:hover{background:#004a92}.button.orange{background:var(--orange);color:#fff;border-color:var(--orange)}.button.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.button.flat{border:0;padding:5px 7px;color:var(--brand);background:transparent}.button.ghost{background:transparent;color:var(--navy)}.button.full{width:100%}.button.danger{color:#ac3f36}.button-group{display:flex;gap:6px;flex-wrap:wrap}.search{width:100%;padding:9px;border:1px solid var(--line);border-radius:3px;background:#f8fafc;margin-bottom:12px}.emp-item{border:0;border-bottom:1px solid #e9edf3;background:white;padding:12px;text-align:left;width:100%;display:flex;align-items:center;gap:9px;color:var(--text)}.emp-item.active{background:#edf4fd;border-left:3px solid var(--brand);padding-left:9px}.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:3px;background:#dfe9f4;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.emp-item-name{font-weight:900;font-size:12px}.emp-item-sub{font-size:10px;color:#718096;margin-top:3px}.sidebar-metric{font-size:26px;font-weight:950;letter-spacing:-1px;color:var(--navy)}.sidebar-hint{background:#f4f8fd;border-left:3px solid var(--brand);padding:9px 10px;margin-top:11px;font-size:10px;line-height:1.5;color:#49617d}.card-area{min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}.stage-title{font-size:19px;font-weight:950;margin:4px 0 2px;letter-spacing:-.3px}.segment{display:flex;border:1px solid #cbd6e2;border-radius:4px;overflow:hidden;background:#fff}.segment button{border:0;background:white;color:#60728c;padding:9px 14px;font-size:11px;font-weight:850;border-right:1px solid #cbd6e2}.segment button:last-child{border-right:0}.segment button.on{background:var(--navy);color:white}.stage-wrap{display:flex;justify-content:center;align-items:flex-start}.card{width:100%;max-width:692px;background:#fff;border:6px solid var(--navy);box-shadow:0 8px 22px #142a4916;position:relative}.card-topline{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 17px 4px}.card-topline img{display:block;width:102px;height:32px;object-fit:contain;background:var(--brand)}.card-topline .subtext{font-size:9px;letter-spacing:1.2px;font-weight:850;color:var(--navy);text-align:right}.card-padding{padding:0 14px 10px}.card-title{background:var(--navy);color:#fff;text-align:center;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:31px;font-weight:900;letter-spacing:1.15px;line-height:1.15;padding:12px 6px 9px;text-transform:uppercase}.card-person{margin:6px 0 7px;background:#eaeef3;color:var(--navy);text-align:center;padding:8px 6px;font-size:14px;font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}.card-person strong{font-size:17px}.card-person .pipe{border-left:2px solid #aab7c8;margin:0 13px}.section-h{background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:33px;padding:7px 12px;font-family:Impact,'Arial Narrow','PT Sans Narrow',Arial,sans-serif;font-weight:900;letter-spacing:.65px;text-transform:uppercase;font-size:18px;line-height:1.1}.section-h small{font:11px Arial,Helvetica,sans-serif;letter-spacing:.8px;color:#e2e8f2;text-transform:uppercase;font-weight:400;white-space:nowrap}.card-section{border:1px solid #dce1e8;border-top:0}.competency-line{display:grid;grid-template-columns:minmax(0,1fr) 174px 95px;align-items:center;gap:7px;padding:2px 12px;min-height:28px;border-bottom:1px solid #e0e4ea}.competency-line:last-of-type{border-bottom:0}.competency-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--text)}.competency-name b{font-size:14px}.competency-name span{font-size:10px;color:#606c7b;margin-left:3px}.rating-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%}.rating-seg{display:block;min-height:17px;min-width:0;padding:0;border:0;border-radius:0;background:#cbd2dc;transition:transform .10s,background .12s}.rating-seg.filled{background:var(--orange)}.rating-seg:hover{box-shadow:inset 0 0 0 2px var(--brand);transform:translateY(-1px)}.rating-seg:focus-visible{outline:2px solid var(--brand);outline-offset:1px}.rating-value{font-weight:850;color:var(--navy);text-align:right;white-space:nowrap;font-size:12px}.scale-legend{text-align:center;background:#f0f2f6;font-size:10px;color:#56677b;padding:8px 4px}.equip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.equip-cell{display:grid;grid-template-columns:minmax(90px,1fr) 100px 52px;align-items:center;gap:8px;min-height:37px;padding:6px 9px;border-bottom:1px solid #dce1e8}.equip-cell:nth-child(odd){border-right:1px solid #dce1e8}.equip-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.equip-cell .rating-seg{min-height:15px}.equip-cell .rating-buttons{gap:2px}.equip-cell .rating-value{font-size:11px}.clicknote{display:flex;align-items:center;justify-content:center;gap:4px;background:#f0f2f6;color:#627084;text-transform:uppercase;letter-spacing:.3px;font-size:9px;padding:6px}.section-space{margin-top:8px}.project-row{padding:7px 12px 8px;border-bottom:1px solid #dee3e9;min-height:43px}.project-row:last-child{border-bottom:0}.project-row b{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.35px}.project-row p{margin:4px 0 0;font-size:12px;color:#38495b}.qual-row{display:grid;grid-template-columns:31% 1fr;border:1px solid #dce1e8;margin-top:8px;min-height:51px}.qual-row b{background:var(--navy);color:white;padding:8px 12px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:17px;letter-spacing:.5px;text-transform:uppercase}.qual-row div{padding:8px 11px;line-height:1.55;font-size:12px}.playbook-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid #dee3e9;padding:4px 10px;font-size:12px;min-height:31px}.playbook-row:last-child{border-bottom:0}.playbook-row .number{width:24px;min-width:24px;text-align:center;background:var(--orange);color:#fff;font:19px Impact,'Arial Narrow',Arial,sans-serif;line-height:22px}.card-footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:#e9edf3;padding:9px;margin-top:8px;font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:1px;font-size:15px}.footer-pipe{color:#a9b7c7}.confidential{text-align:center;font-size:8px;color:#56667d;letter-spacing:1.6px;margin:7px 0 0;font-weight:800}.sample-flag{position:absolute;right:7px;bottom:4px;color:#a54e20;font-size:8px;letter-spacing:.5px;font-weight:850;background:#ffecdc;padding:3px 4px}.front-brand{display:flex;gap:12px;align-items:center;margin:10px 7px}.front-brand .hr{height:4px;background:var(--orange);flex:1}.front-brand span{font-size:11px;font-weight:900;letter-spacing:1.3px;white-space:nowrap}.front-title{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:52px;font-weight:900;letter-spacing:1px;color:var(--navy);line-height:1;margin:8px 7px 0}.front-position{margin:8px 7px 11px;font:21px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}.front-position span{color:var(--navy)}.front-body{padding:0 10px 10px}.front-stats{display:grid;grid-template-columns:53% 1fr;gap:10px}.photo-box{background:#e8edf4;border:1px solid #dae2ec;min-height:236px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#91a0b3;overflow:hidden}.photo-box img{width:100%;height:100%;object-fit:cover;max-height:250px}.photo-box svg{width:66px;height:66px}.photo-box b{letter-spacing:1.2px;font-size:10px}.front-statlist{display:flex;flex-direction:column;gap:5px}.front-stat{display:flex;align-items:center;background:#ebeff4;min-height:56px;padding:7px 12px}.front-stat strong{font:30px Impact,'Arial Narrow',Arial,sans-serif;min-width:72px;text-align:center;border-right:1px solid #c1ccd8;margin-right:11px}.front-stat span{text-transform:uppercase;font:12px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.7px}.market-bar{background:var(--navy);text-align:center;color:white;padding:11px 6px;margin-top:9px;font:15px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}.market-bar b{color:var(--orange)}.front-line{display:grid;grid-template-columns:33% 1fr;min-height:47px;border:1px solid #dce3ec;margin-top:8px}.front-line b{background:var(--navy);color:white;text-transform:uppercase;padding:10px;font:15px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.6px;display:flex;align-items:center}.front-line div{display:flex;flex-direction:column;justify-content:center;padding:8px 12px;background:#f3f5f8;font-size:12px;line-height:1.4}.front-cols{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.front-mini{border:1px solid #dce3ec}.front-mini .list{min-height:96px;background:#f6f7f9;padding:8px 10px;font-size:11px;line-height:1.45}.front-mini .list div{margin-bottom:4px}.front-foot{background:#edf0f5;text-align:center;padding:11px 7px;font:13px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase;margin-top:10px}.notice{background:#edf5ff;border-left:3px solid var(--brand);color:#345777;padding:12px;line-height:1.5;font-size:11px;margin-bottom:14px}.editor{background:white;border:1px solid #d9e0e9;padding:19px;max-width:910px;margin:0 auto}.editor-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:12px}.editor-heading h2,.team-pane h2{font-size:23px;letter-spacing:-.5px;margin:5px 0 0}.editor-section{margin:19px 0;border-top:2px solid #e7edf4;padding-top:14px}.editor-section h3{margin:0 0 11px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy)}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px}.field label,.block-label{display:block;font-size:11px;font-weight:850;color:#5d7189;margin-bottom:6px}.field input,.field select,.field textarea,.team-input{width:100%;border:1px solid #ccd6e2;border-radius:3px;background:#fff;padding:9px 10px;line-height:1.35}.field textarea{min-height:68px;resize:vertical}.field.span2{grid-column:span 2}.rating-editor-row{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #e6ebf1;padding:9px 0}.rating-editor-row label{font-weight:750;font-size:12px;min-width:110px}.rating-editor-row .rating-buttons{max-width:230px}.rating-editor-row .rating-seg{min-height:23px}.record-edit{background:#f7f9fc;border:1px solid #e0e5ed;padding:12px;margin:8px 0}.team-pane{background:white;border:1px solid #d9e0e9;padding:20px;max-width:960px;margin:auto}.team-section{margin-top:16px}.team-title-row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.team-select-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.team-select-row select{padding:9px;border:1px solid var(--line);min-width:220px}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}.metric-box{background:#f0f3f7;border-left:3px solid var(--brand);padding:12px}.metric-box b{font-size:26px;display:block;margin:3px 0;color:var(--navy)}.roster-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #e5eaf1;padding:12px 2px}.roster-title{font-weight:900}.coverage-row{display:grid;grid-template-columns:minmax(145px,1fr) minmax(130px,1.2fr) 90px;gap:15px;align-items:center;padding:10px 0;border-bottom:1px solid #e6eaf0}.coverage-row .rating-seg{pointer-events:none}.coverage-row .rating-seg.filled{background:var(--brand)}.empty{background:#f4f7fb;text-align:center;padding:24px;color:#73859b;font-size:12px}.data-foot{max-width:1510px;margin:0 auto;padding:0 20px 25px;font-size:10px;color:#8a99aa;text-align:center;letter-spacing:.3px}.mini-step{font-size:10px;color:#708199;margin-top:7px}.icon-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block;margin-right:5px}.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);border-left:4px solid var(--orange);color:white;padding:12px 17px;box-shadow:0 6px 25px #0003;border-radius:3px;font-size:12px;z-index:20;display:none}.toast.show{display:block}.inline-link{color:var(--brand);background:transparent;border:0;text-decoration:underline;font-weight:750;padding:0}.title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}.team-badge{background:var(--blue-soft);color:#21649f;font-size:10px;padding:5px 8px;border-radius:3px;font-weight:800}.rating-help{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:#5e7188;line-height:1.4}.rating-help strong{color:#ed6b18}.no-break{white-space:nowrap}.photo-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:1230px){.grid-main{grid-template-columns:185px minmax(0,1fr)}.right-col{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.right-col .surface{align-self:start}.right-col .surface + .surface{margin-top:0!important}.app-top-inner{padding:12px 16px}.workspace{padding:15px}}
+@media(max-width:830px){.grid-main{grid-template-columns:1fr}.left-col{order:2}.right-col{order:3;grid-template-columns:1fr 1fr}.card-area{order:1}.left-col .surface{max-width:none}.left-col .directory-list{display:grid;grid-template-columns:1fr 1fr}.logo-lockup img{width:114px;height:35px}.logo-lockup strong{font-size:12px}.header-actions{gap:5px}}
+@media(max-width:650px){.workspace{padding:10px}.app-top-inner{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start}.nav-item{padding:11px}.right-col{grid-template-columns:1fr}.front-stats{grid-template-columns:1fr 1fr}.front-stat{min-height:53px;padding:5px}.front-stat strong{font-size:24px;min-width:44px;margin-right:8px}.front-stat span{font-size:10px}.photo-box{min-height:224px}.card{border-width:4px}.card-topline{padding:5px 8px}.card-padding{padding:0 7px 7px}.card-title{font-size:24px}.competency-line{grid-template-columns:minmax(0,1fr) 108px 67px;gap:5px;padding:4px 5px}.competency-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}.competency-name b{font-size:11px}.competency-name span{font-size:9px}.rating-value{font-size:10px}.rating-seg{min-height:15px}.section-h{font-size:15px;padding:7px}.section-h small{font-size:9px}.equip-grid{grid-template-columns:1fr}.equip-cell{border-right:0!important;grid-template-columns:1fr 123px 57px}.equip-name{white-space:normal;overflow:visible;text-overflow:clip}.front-title{font-size:38px}.front-position{font-size:16px}.front-brand span{font-size:9px}.front-mini .list{font-size:10px}.front-line{grid-template-columns:32% 1fr}.front-line b{font-size:12px}.front-line div{font-size:11px}.card-footer{font-size:12px}.field-grid{grid-template-columns:1fr}.field.span2{grid-column:auto}.metric-grid{grid-template-columns:1fr 1fr}.coverage-row{grid-template-columns:1fr 95px 60px;gap:8px}.editor,.team-pane{padding:12px}.left-col .directory-list{grid-template-columns:1fr}}
+@media print{@page{size:letter;margin:.28in}body{background:white!important}.app-top,.nav,.left-col,.right-col,.data-foot,.stage-top,.toast{display:none!important}.workspace,.grid-main,.card-area,.stage-wrap{display:block!important;padding:0!important;margin:0!important;max-width:none!important}.grid-main{grid-template-columns:1fr!important}.card{width:100%!important;max-width:none!important;border-width:5px!important;box-shadow:none!important;break-inside:avoid}.card-padding{padding:0 13px 8px}.card-title{font-size:30px}.section-h{font-size:17px}#mainScreen>.editor,#mainScreen>.team-pane{display:none!important}}
+
+/* Inline editing without changing the original front-and-back card scorecard geometry. */
+.card-edit{display:inline-block;cursor:text;min-width:14px;min-height:1em;max-width:100%;vertical-align:baseline;outline:0;border-bottom:1px dashed rgba(0,89,179,.35);overflow-wrap:anywhere;white-space:pre-wrap;line-height:inherit}
+.card-edit:empty::before{content:attr(data-placeholder);color:#a7b3c2;font-weight:400;pointer-events:none}
+.card-edit:hover{background:#e9f3fe;box-shadow:0 0 0 2px #e9f3fe}
+.card-edit:focus{background:#fff9ec;outline:2px solid #ee6b16;outline-offset:1px;border-color:transparent;min-width:20px}
+.card-block-edit{display:block;min-height:17px;width:100%;text-align:left}
+.card-inverse-edit{border-color:#c2d5eb;color:#fff;min-width:35px}
+.card-inverse-edit:empty::before{color:#b7ccdf}
+.card-inverse-edit:hover{background:#224c7f}
+.card-list-edit{flex:1;min-height:17px;min-width:0}
+.editable-bullet{display:flex;align-items:flex-start;gap:5px;min-height:23px;line-height:1.45}
+.bullet-mark{color:#172d4a;flex:none}
+.front-stat strong .card-edit{font:inherit;color:inherit;line-height:1;min-width:20px;text-align:center}
+.front-title .card-edit{border-color:transparent;min-width:70px}
+.front-position .card-edit{border-color:#cfdef2;min-width:30px}
+.card-person .card-edit{border-color:#aeb9c6}
+.front-foot .card-edit{min-width:18px;text-align:left}
+.market-bar .card-edit{min-width:35px}
+.project-row .card-edit{font:inherit;text-transform:uppercase}
+.project-row p .card-edit{font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:12px;text-transform:none}
+.playbook-row .card-edit{flex:1}
+.photo-box[data-action]{cursor:pointer}
+.photo-box[data-action]:hover{box-shadow:inset 0 0 0 3px var(--brand)}
+.tenure-value{display:inline-block;min-width:18px}
+.front-stat strong .tenure-value{font:inherit!important;letter-spacing:inherit;text-transform:none}
+.front-title{text-transform:uppercase}
+.card-month,.card-date{border:0;border-bottom:1px dashed #94a5b8;background:transparent;color:var(--navy);font-family:inherit;font-size:inherit;text-transform:uppercase;min-width:0;max-width:125px;padding:0 2px;cursor:pointer}
+.card-date{max-width:116px;color:#66758a;font-size:10px}
+.card-month{max-width:126px;width:126px;font-size:11px;font-weight:800;letter-spacing:0}
+.card-month:focus,.card-date:focus{outline:2px solid var(--brand);background:white}
+.card-footer{gap:5px;flex-wrap:wrap;justify-content:center}
+.card-footer>span{white-space:nowrap}
+.front-line .card-edit,.front-mini .card-edit{font-size:inherit}
+@media(max-width:650px){.card-month{width:104px;max-width:104px;font-size:9px}.card-date{max-width:110px}.card-footer{font-size:10px}.front-title .card-edit{min-width:40px}}
+@media print{.card-edit{border:0!important;outline:0!important;background:transparent!important}.card-edit:empty::before{content:''}.card-date,.card-month{border:0!important}}
+
+
+/* Helpful gray prompts are instructional only, never saved as employee information. */
+.field input::placeholder,.field textarea::placeholder,.team-input::placeholder{color:#8e9baa;opacity:1;font-style:italic}
+.field-hint{color:#8493a5;font-size:10px;line-height:1.35;margin-top:5px;font-weight:400}
+.card-edit:empty::before{color:#9aa7b7;font-style:italic;letter-spacing:0;text-transform:none}
+.front-title .card-edit:empty::before{font-family:Arial,Helvetica,sans-serif;font-size:.56em;font-weight:600;letter-spacing:0}
+.front-position .card-edit:empty::before{font-family:Arial,Helvetica,sans-serif;font-size:.69em;font-weight:500}
+.front-stat strong .card-edit:empty::before{font:normal italic 12px Arial,Helvetica,sans-serif;color:#9ba8b8;letter-spacing:0}
+.project-row b .card-edit:empty::before{font:italic 11px Arial,Helvetica,sans-serif;color:#9aa7b5;letter-spacing:0}
+.card-person .card-edit:empty::before{font:italic 13px Arial,Helvetica,sans-serif}
+.auto-panel{background:#f1f6fc;border:1px solid #d6e4f3;border-left:3px solid #0059b3;border-radius:3px;padding:13px 14px;margin:12px 0 16px;font-size:11px;line-height:1.55}
+.auto-panel strong{color:#14375c}
+.auto-panel .auto-line{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:6px}
+.progress-track{height:7px;width:100%;overflow:hidden;background:#d8e2ed;border-radius:20px;margin:8px 0 5px}
+.progress-fill{height:100%;background:#0059b3;border-radius:20px;transition:width .2s}
+.auto-tag{display:inline-block;color:#196b4a;background:#e7f5ee;border:1px solid #cae7d9;padding:2px 6px;font-size:10px;font-weight:800;border-radius:3px}
+.project-auto-hint{font-size:11px;color:#42617f;margin:8px 0 9px;background:#edf4fb;padding:8px;border-left:3px solid #a5c9ed}
+.project-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.project-ongoing{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11px;color:#52657b;font-weight:650}
+.project-ongoing input{width:15px;height:15px;accent-color:#0059b3}
+.card-footer .auto-tag{font:normal 8px Arial,Helvetica,sans-serif;letter-spacing:0;padding:1px 3px;vertical-align:middle}
+@media(max-width:650px){.project-dates{grid-template-columns:1fr}}
+@media print{.auto-panel,.field-hint,.project-auto-hint{display:none!important}}
+
+/* Standalone live report: the same front/back card design with no editor or directory. */
+.report-trigger{background:#edf5ff;border:1px solid #8ab8e9;color:#09457d;font-weight:900;white-space:nowrap}
+.report-trigger:hover{background:#d9edff}
+body.report-mode{background:#edf2f7}
+.report-shell{max-width:920px;margin:0 auto;padding:20px 18px 34px}
+.report-header{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#142a49;border-bottom:4px solid #ee6b16;color:white;padding:14px 17px;border-radius:5px 5px 0 0;flex-wrap:wrap}
+.report-header-lockup{display:flex;align-items:center;gap:13px}
+.report-header-lockup img{width:132px;height:39px;object-fit:contain;background:#0059b3}
+.report-header-lockup strong{display:block;font-size:15px;letter-spacing:.4px}
+.report-header-lockup span{display:block;font-size:10px;letter-spacing:1.2px;color:#cbd7e8;margin-top:5px}
+.report-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.report-actions .button{background:white;color:var(--navy);border-color:#d5e1ed}
+.report-actions .button.primary{background:var(--orange);border-color:var(--orange);color:white}
+.report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #d9e0e9;padding:12px 17px;flex-wrap:wrap}
+.report-employee{font-size:18px;font-weight:950;line-height:1.2}
+.report-subtitle{color:#6f7d8e;font-size:11px;margin-top:3px}
+.report-segment{display:inline-flex;border:1px solid #c8d4e1;border-radius:4px;overflow:hidden}
+.report-segment button{border:0;padding:10px 18px;color:#142a49;font-size:12px;background:white;font-weight:800}
+.report-segment button+button{border-left:1px solid #c8d4e1}
+.report-segment button.active{background:#142a49;color:#fff}
+.report-live-state{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;font-weight:800;color:#58708a;letter-spacing:.2px}
+.report-live-dot{width:7px;height:7px;border-radius:50%;background:#8b9aad;display:inline-block;flex:none}
+.report-live-state.connected{color:#216644}
+.report-live-state.connected .report-live-dot{background:#2aa16a;box-shadow:0 0 0 3px #e0f5e9}
+.report-hint{background:#f6f9fc;border:1px solid #d9e0e9;border-top:0;padding:9px 17px;font-size:11px;color:#5a6d82;line-height:1.45}
+.report-page{display:none;max-width:692px;margin:22px auto 0}
+.report-page.active{display:block}
+.report-page .card{margin:0 auto}
+.report-view .card-edit{border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;cursor:default!important}
+.report-view .card-edit:hover,.report-view .card-edit:focus{background:transparent!important;box-shadow:none!important;outline:0!important}
+.report-view .card-edit:empty::before{content:'—';color:#9faebb}
+.report-view .rating-seg{pointer-events:none;cursor:default}
+.report-view .rating-seg:hover{transform:none!important;box-shadow:none!important}
+.report-view .photo-box{cursor:default!important;box-shadow:none!important}
+.report-view .report-date{border:0!important;font-family:inherit;font-size:inherit;color:inherit;white-space:nowrap}
+.report-view .front-foot .card-edit,.report-view .market-bar .card-edit{border:0!important}
+.report-warning{margin:60px auto;max-width:540px;background:white;padding:22px;border:1px solid #d8e0ec;line-height:1.7}
+@media(max-width:650px){.report-shell{padding:0 0 20px}.report-header{border-radius:0;padding:12px}.report-header-lockup img{width:100px;height:30px}.report-header-lockup strong{font-size:12px}.report-toolbar{padding:12px}.report-employee{font-size:15px}.report-page{margin:10px auto 0}.report-page .card{width:100%}.report-actions .button{padding:8px}}
+@media print{
+ @page{size:letter;margin:.28in}
+ body.report-mode{background:white!important}
+ .report-shell{max-width:none!important;margin:0!important;padding:0!important}
+ .report-header,.report-toolbar,.report-hint,.report-toast{display:none!important}
+ .report-page,.report-page:not(.active){display:block!important;max-width:none!important;margin:0 auto!important;break-inside:avoid;break-after:page;page-break-after:always}
+ #reportBack{break-after:auto!important;page-break-after:auto!important}
+ .report-page .card{width:100%!important;max-width:none!important;margin:0!important;box-shadow:none!important;border-width:5px!important}
+ .report-view .card-edit:empty::before{content:'—'}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="app-top"><div class="app-top-inner"><div class="logo-lockup"><img alt="HUWA Enterprises logo" src="data:image/webp;base64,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"><div><strong>PLAYER CARD SYSTEM</strong><span>HUWA ENTERPRISES · PEOPLE & FIELD OPERATIONS</span></div></div><div class="header-actions"><button class="button report-trigger" data-action="liveReport" title="Open a standalone front and back view of this employee card, without editing controls">↗ Generate Live Report</button><button class="button" data-action="import">Import Data</button><button class="button" data-action="export">Export Data ↓</button><button class="button orange" data-action="addEmployee">+ Add Employee</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div></header>
+<div class="workspace"><div class="nav"><div class="nav-list"><button class="nav-item active" data-page="cards">Player Cards</button><button class="nav-item" data-page="edit">Edit Employee</button><button class="nav-item" data-page="teams">Team Builder</button></div><div class="save-status"><span class="status-dot"></span><span id="savedText">Your changes are saved in this browser</span></div></div>
+<div class="grid-main"><aside class="left-col"><div class="surface"><div class="side-header">Personnel Directory <span id="staffBadge">01</span></div><div class="side-inner" style="padding-bottom:0"><input class="search" id="search" placeholder="Find an employee…" aria-label="Search employee"></div><div class="directory-list" id="directory"></div><div style="padding:10px"><button class="button full" data-action="addEmployee">+ New Player Card</button></div></div></aside>
+<main id="mainScreen" class="card-area" aria-live="polite"></main>
+<aside class="right-col"><div class="surface"><div class="side-header">Card Controls</div><div class="side-inner"><div class="small-label">CURRENT VIEW</div><div class="segment" style="margin:9px 0 13px"><button data-side="front" id="sideFront">Front</button><button data-side="back" id="sideBack" class="on">Back</button></div><button class="button full" data-action="flip">↻ Flip Card</button><button class="button full" data-action="print" style="margin-top:7px">Print Current Side</button><div class="sidebar-hint"><b>Interactive ratings</b><br>Click any 1–5 rating block to set a tier. Click the selected block again to clear. Click any underlined card field to edit it.</div></div></div>
+<div class="surface" style="margin-top:13px"><div class="side-header">Team Overview</div><div class="side-inner"><div class="eyebrow">Selected Team</div><b id="sidebarTeamName" style="font-size:13px;display:block;margin-top:5px"></b><div class="sidebar-metric" id="teamNum">0</div><div class="small-label">ASSIGNED MEMBERS</div><button class="button primary full" data-page="teams" style="margin-top:12px">Open Team Builder</button></div></div>
+<div class="surface" style="margin-top:13px"><div class="side-header">Demo & Data</div><div class="side-inner"><div class="tiny muted" style="line-height:1.65">Ryan Hill, Superintendent and the hire date of September 25, 2017 are supplied. Every other field starts blank and is ready for entry.</div><button class="button full" style="margin-top:12px" data-action="reset">Reset to Blank Card</button></div></div></aside></div></div>
+<footer class="data-foot">HUWA ENTERPRISES · INTERNAL DEMONSTRATION · PERSONAL AND PERFORMANCE DATA SHOULD BE MANAGED IN AN APPROVED SECURE SYSTEM BEFORE PRODUCTION USE</footer>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+(function(){
+'use strict';
+const app=document.getElementById('app');
+const $=s=>app.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo='data:image/webp;base64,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';
+const ratingNames=['Needs Focus','Developing','Proficient','Advanced','Exceptional'];
+const tierNames=['Beginner','Developing','Capable','Advanced','Expert'];
+const competencyDefs=[['Driven','Persistent'],['Empathy','Taking genuine interest and care of others'],['Energy','Psychological and physical tempo'],['Good to Great','Leveling up'],['Team Bond','One team']];
+const equipmentDefs=[['dozer','Dozer'],['excavator','Excavator'],['skidSteer','Skid Steer'],['largeTractor','Large Tractor (>150 HP)']];
+const STORAGE='huwa-player-cards-demo-v4-blank';
+ // Local live-report sync: private content travels only in response to a
+ // report opened by this owner tab, using an unguessable per-tab session key.
+ const LIVE_CHANNEL='huwa-player-cards-local-report-v1';
+ const REPORT_INVALIDATE='huwa:report-invalidated';
+ const REPORT_REQUEST='huwa:report-request';
+ const REPORT_SNAPSHOT='huwa:report-snapshot';
+ let reportChannel=null;
+ try { if(typeof BroadcastChannel==='function')reportChannel=new BroadcastChannel(LIVE_CHANNEL) } catch(_e) {}
+ const reportTabs=new Map();
+ function sessionKey(){
+  if(globalThis.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();
+  const data=new Uint8Array(16);
+  if(globalThis.crypto&&crypto.getRandomValues)crypto.getRandomValues(data);
+  else for(let i=0;i<16;i++)data[i]=Math.floor(Math.random()*256);
+  return Array.from(data,x=>x.toString(16).padStart(2,'0')).join('');
+ }
+
+const defaultEmployee=()=>({id:'emp-ryan-hill',name:'Ryan Hill',role:'Superintendent',division:'',hireDate:'2017-09-25',constructionStartDate:'',leadershipStartDate:'',yearsConstruction:'',yearsLeadership:'',crewLed:'',markets:'',bestFit:'',strengths:['','',''],priorities:['','',''],workingStyle:'',readiness:'',readinessNext:'',travel:'',careerGoal:'',competencies:{Driven:null,Empathy:null,Energy:null,'Good to Great':null,'Team Bond':null},equipment:{dozer:null,excavator:null,skidSteer:null,largeTractor:null},projects:[{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''},{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''},{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''}],qualifications:'',playbook:['','',''],reviewed:'',nextReview:'',photo:'',sample:true});
+const seed=()=>({employees:[defaultEmployee()],teams:[{id:'team-field-1',name:'New Field Crew',members:[]}],activeId:'emp-ryan-hill',activeTeam:'team-field-1',page:'cards',side:'front'});
+let state;let persisted=true;let filter='';
+try{const raw=localStorage.getItem(STORAGE);state=raw?JSON.parse(raw):seed();if(!state||!Array.isArray(state.employees)||!Array.isArray(state.teams)||!state.employees.length)state=seed()}catch(e){state=seed();persisted=false}
+let lastProfileSignatures=new Map(state.employees.map(p=>[p.id,JSON.stringify(p)]));
+ function announceProfileUpdates(){
+  // Ignore page navigation and team-only edits; only changed employee cards
+  // cause the standalone report to update.
+  const newSignatures=new Map(state.employees.map(p=>[p.id,JSON.stringify(p)]));
+  const changed=new Set();
+  for(const [id,signature] of newSignatures){
+   if(lastProfileSignatures.get(id)!==signature)changed.add(id);
+  }
+  for(const id of lastProfileSignatures.keys())if(!newSignatures.has(id))changed.add(id);
+  lastProfileSignatures=newSignatures;
+  if(!changed.size)return;
+  try { if(reportChannel)reportChannel.postMessage({type:REPORT_INVALIDATE,employeeIds:[...changed]}) }catch(_e){}
+  for(const [win,info] of reportTabs){
+   if(win.closed){reportTabs.delete(win);continue}
+   if(!changed.has(info.id))continue;
+   try {win.postMessage({type:REPORT_INVALIDATE,employeeId:info.id,sync:info.sync},'*')}
+   catch(_e){reportTabs.delete(win)}
+  }
+ }
+ function save(){
+  try{localStorage.setItem(STORAGE,JSON.stringify(state));persisted=true}catch(e){persisted=false}
+  const el=$('#savedText');if(el)el.textContent=persisted?'Changes saved in this browser':'Session only — use Export Data';
+  announceProfileUpdates();
+ }
+ // A generated report requests its latest card after opening and whenever
+ // the owner saves a change; the owner never sends data unsolicited.
+ window.addEventListener('message',event=>{
+  const message=event.data;
+  if(!message||message.type!==REPORT_REQUEST)return;
+  const registered=reportTabs.get(event.source);
+  if(!registered||registered.id!==message.employeeId||registered.sync!==message.sync)return;
+  const profile=state.employees.find(p=>p.id===registered.id)||null;
+  try{event.source.postMessage({type:REPORT_SNAPSHOT,employeeId:registered.id,sync:registered.sync,profile:profile?JSON.parse(JSON.stringify(profile)):null},'*')}
+  catch(_e){}
+ });
+function emp(){return state.employees.find(e=>e.id===state.activeId)||state.employees[0]}
+function team(){return state.teams.find(t=>t.id===state.activeTeam)||state.teams[0]}
+function members(t=team()){return t?t.members.map(id=>state.employees.find(e=>e.id===id)).filter(Boolean):[]}
+function years(date){if(!date)return '—';const d=new Date(date+'T12:00:00');if(isNaN(d.getTime()))return '—';const n=new Date();let y=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))y--;return Math.max(y,0)}
+function dateShort(v){if(!v)return '—';const [y,m]=v.split('-');if(!m)return v;return new Date(+y,+m-1,15).toLocaleDateString('en-US',{month:'long',year:'numeric'}).toUpperCase()}
+
+const guide={
+ name:'Employee full name',role:'Laborer, Operator, Foreman, Superintendent…',division:'Civil, Utilities, Reclamation…',
+ yearsConstruction:'Enter years (or use start date below)',yearsLeadership:'Enter years (or use start date below)',crewLed:'Largest crew size led',
+ markets:'Renewables, utilities, industrial…',bestFit:'Best project type, scope and crew size',
+ strengths:'Core strength',priorities:'Skill or area to improve',workingStyle:'Leadership and communication style',
+ readiness:'Ready now / Developing / Next role',readinessNext:'Next step to be ready for promotion',
+ travel:'Available / Limited / Not available',careerGoal:'Desired future position',
+ qualifications:'Verified certifications, license and expiration dates',playbook:'Specific development action',
+ reviewed:'Select review month',nextReview:'Choose next review month',
+ hireDate:'Select original hire date',constructionStartDate:'Select first construction work date',
+ leadershipStartDate:'Select first leadership role date'
+};
+function hasValue(v){return v!==undefined&&v!==null&&String(v).trim()!==''}
+function experienceValue(p,fieldName){
+ if(hasValue(p[fieldName]))return p[fieldName];
+ const date=fieldName==='yearsConstruction'?p.constructionStartDate:p.leadershipStartDate;
+ return date?years(date):'';
+}
+function projectDuration(pr){
+ if(hasValue(pr.duration))return String(pr.duration);
+ if(!pr.startDate||(!pr.endDate&&!pr.ongoing))return '';
+ const start=new Date(pr.startDate+'T12:00:00');
+ const end=pr.ongoing?new Date():new Date(pr.endDate+'T12:00:00');
+ if(isNaN(start.getTime())||isNaN(end.getTime())||end<start)return '';
+ let months=(end.getFullYear()-start.getFullYear())*12+(end.getMonth()-start.getMonth());
+ if(end.getDate()<start.getDate())months--;
+ months=Math.max(0,months);
+ if(months===0)return 'Under 1 month'+(pr.ongoing?' · Ongoing':'');
+ const y=Math.floor(months/12),m=months%12;
+ return [y?y+' yr'+(y!==1?'s':''):'',m?m+' mo'+(m!==1?'s':''):''].filter(Boolean).join(' ')+(pr.ongoing?' · Ongoing':'');
+}
+function nextReviewValue(p){
+ if(hasValue(p.nextReview))return p.nextReview;
+ if(!/^\d{4}-\d{2}$/.test(p.reviewed||''))return '';
+ const [y,m]=p.reviewed.split('-').map(Number);
+ const date=new Date(y,m-1+6,1);
+ return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
+}
+function reviewNotice(p){
+ const due=nextReviewValue(p);
+ if(!due)return 'No review date entered yet';
+ const today=new Date(),nowMonth=today.getFullYear()*12+today.getMonth();
+ const [y,m]=due.split('-').map(Number),diff=y*12+m-1-nowMonth;
+ const label=dateShort(due);
+ if(diff<0)return 'Review overdue · '+label;
+ if(diff===0)return 'Review due this month · '+label;
+ if(diff<=1)return 'Review coming up · '+label;
+ return 'Next review · '+label;
+}
+function completion(p){
+ const checks=[p.name&&p.name!=='New Employee',p.role,p.hireDate,p.division,experienceValue(p,'yearsConstruction'),experienceValue(p,'yearsLeadership'),p.crewLed,p.markets,p.bestFit,p.workingStyle,p.readiness,p.travel,p.careerGoal,p.qualifications,p.reviewed];
+ checks.push((p.strengths||[]).some(hasValue),(p.priorities||[]).some(hasValue),(p.projects||[]).some(pr=>hasValue(pr.name)));
+ for(const [key] of equipmentDefs)checks.push(score(p.equipment?.[key])>0);
+ for(const [key] of competencyDefs)checks.push(score(p.competencies?.[key])>0);
+ const done=checks.filter(Boolean).length;
+ return {done,total:checks.length,pct:Math.round(done/checks.length*100)};
+}
+function automationPanel(p){
+ const c=completion(p);
+ return `<div class="auto-panel"><strong>SMART CARD ASSISTANT</strong><div class="auto-line"><span><b id="autoFieldsEntered">${c.done} of ${c.total}</b> fields entered</span><span id="autoPercent">${c.pct}% complete</span></div><div class="progress-track" role="progressbar" aria-valuenow="${c.pct}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${c.pct}%"></div></div><div class="auto-line"><span>HUWA tenure: <b>${years(p.hireDate)} years</b> (automatic)</span><span id="autoReviewNotice">${esc(reviewNotice(p))}</span></div><div class="auto-line"><span id="autoConstruction">Construction experience: <b>${hasValue(experienceValue(p,'yearsConstruction'))?esc(experienceValue(p,'yearsConstruction'))+' years':'Enter a start date'}</b></span><span id="autoLeadership">Leadership: <b>${hasValue(experienceValue(p,'yearsLeadership'))?esc(experienceValue(p,'yearsLeadership'))+' years':'Enter a start date'}</b></span></div><p style="margin:8px 0 0;color:#69809a">Gray examples are prompts, not saved answers. Dates and existing rankings drive the automatic calculations; no skill scores are guessed.</p></div>`;
+}
+function updateAutoHints(){
+ if(state.page!=='edit')return;
+ const p=emp();
+ const c=completion(p);
+ const done=$('#autoFieldsEntered');if(done)done.textContent=c.done+' of '+c.total;const percent=$('#autoPercent');if(percent)percent.textContent=c.pct+'% complete';
+ const bar=$('.progress-fill');if(bar)bar.style.width=c.pct+'%';
+ const prog=$('.progress-track');if(prog)prog.setAttribute('aria-valuenow',String(c.pct));
+ const span=$('#autoReviewNotice');if(span)span.textContent=reviewNotice(p);
+ const autoC=$('#autoConstruction');if(autoC)autoC.innerHTML='Construction experience: <b>'+ (hasValue(experienceValue(p,'yearsConstruction'))?esc(experienceValue(p,'yearsConstruction'))+' years':'Enter a start date')+'</b>';
+ const autoL=$('#autoLeadership');if(autoL)autoL.innerHTML='Leadership: <b>'+ (hasValue(experienceValue(p,'yearsLeadership'))?esc(experienceValue(p,'yearsLeadership'))+' years':'Enter a start date')+'</b>';
+ const next=$('#fld-nextReview');if(next&&!hasValue(p.nextReview))next.value=nextReviewValue(p);
+ (p.projects||[]).forEach((pr,i)=>{const span=app.querySelector(`[data-project-auto-duration="${i}"]`);if(span)span.textContent=projectDuration(pr)||'Enter start and end dates to calculate time on site';});
+ const pct=app.querySelector('[data-completion-value]');if(pct)pct.textContent=c.done+' of '+c.total;
+}
+
+function display(v){return v===null||v===undefined||String(v).trim()===''?'—':esc(v)}
+function inlineField(key,value,label,cls=''){const hint=key==='yearsConstruction'||key==='yearsLeadership'?'Enter years':key==='crewLed'?'Enter #':guide[key]||label;return `<span role="textbox" aria-label="Edit ${esc(label)}" title="Click to edit ${esc(label)}" data-inline-field="${esc(key)}" data-single="1" data-placeholder="${esc(hint)}" class="card-edit ${cls}" contenteditable="true" spellcheck="false">${esc(value??'')}</span>`}
+function inlineList(key,index,value,label){const hint=key==='strengths'?'Strength or specialty':key==='priorities'?'Area to improve':key==='playbook'?'Action / goal to complete':label;return `<span role="textbox" aria-label="Edit ${esc(label)} ${index+1}" title="Click to edit" data-inline-list="${esc(key)}" data-index="${index}" data-single="1" data-placeholder="${esc(hint)}" class="card-edit card-list-edit" contenteditable="true">${esc(value??'')}</span>`}
+function wrapList(items,key,label){const arr=Array.isArray(items)&&items.length?items:['','',''];return arr.map((v,i)=>`<div class="editable-bullet"><span class="bullet-mark">•</span>${inlineList(key,i,v,label)}</div>`).join('')}
+function score(v){const n=Number(v);return v===null||v===undefined||v===''||!Number.isInteger(n)||n<1||n>5?0:n}
+function squares(kind,key,val,short=false){const name=kind==='equipment'?equipmentDefs.find(x=>x[0]===key)?.[1]||key:key;const n=score(val);return `<div class="rating-buttons" role="group" aria-label="${esc(name)} rating">${[1,2,3,4,5].map(level=>`<button type="button" class="rating-seg ${level<=n?'filled':''}" data-kind="${kind}" data-key="${esc(key)}" data-level="${level}" title="Set ${esc(name)} to ${level} of 5${n===level?' (click again to clear)':''}" aria-label="Set ${esc(name)} ${kind==='equipment'?'tier':'competency'} to ${level}${n===level?' or clear':''}" aria-pressed="${n===level}"></button>`).join('')}</div>`}
+function section(title,subtitle=''){return `<div class="section-h"><span>${esc(title)}</span>${subtitle?`<small>${esc(subtitle)}</small>`:''}</div>`}
+function topLogo(){return `<div class="card-topline"><img alt="HUWA Enterprises official logo" src="${logo}"><div class="subtext">HUWA ENTERPRISES · FIELD LEADERSHIP<br><span style="font-weight:400;color:#8191a2">EMPLOYEE PLAYER CARD</span></div></div>`}
+function backCard(p){return `<article class="card" aria-label="Back of ${esc(p.name)} player card">${topLogo()}<div class="card-padding"><div class="card-title">PERFORMANCE &amp; DEVELOPMENT</div><div class="card-person"><strong>${inlineField('name',p.name,'Employee name')}</strong><span class="pipe"></span>${inlineField('role',p.role,'Position')}</div>
+${section('COMPETENCY SCORECARD','HUWA COMPETENCIES · RATED 1–5')}<div class="card-section">${competencyDefs.map(([name,desc])=>{const val=score(p.competencies[name]);return `<div class="competency-line"><div class="competency-name"><b>${esc(name)}</b> <span>${esc(desc)}</span></div>${squares('competency',name,val)}<div class="rating-value">${val?`${val} · ${ratingNames[val-1]}`:'—'}</div></div>`}).join('')}<div class="scale-legend">5 Exceptional · 4 Advanced · 3 Proficient · 2 Developing · 1 Needs Focus</div></div>
+<div class="section-space">${section('EQUIPMENT TIER RANKINGS','1 BEGINNER · 5 EXPERT')}<div class="card-section"><div class="equip-grid">${equipmentDefs.map(([key,label])=>{const val=score(p.equipment[key]);return `<div class="equip-cell"><div class="equip-name" title="${esc(label)}">${esc(label)}</div>${squares('equipment',key,val,true)}<div class="rating-value">${val?val+'/5':'—'}</div></div>`}).join('')}</div><div class="clicknote"><span class="icon-dot"></span>CLICK SQUARES TO RATE · CLICK A SELECTED SQUARE AGAIN TO CLEAR</div></div></div>
+<div class="section-space">${section('PROJECT TRACK RECORD')}<div class="card-section">${(p.projects||[]).map((pr,i)=>`<div class="project-row"><b><span class="card-edit" role="textbox" aria-label="Edit project ${i+1} title" data-project="${i}" data-project-field="name" data-single="1" data-placeholder="Project name / site" contenteditable="true">${esc(pr.name)}</span><span style="color:#8b97a8"> | </span><span class="card-edit" role="textbox" aria-label="Edit project ${i+1} duration" data-project="${i}" data-project-field="duration" data-single="1" data-placeholder="Time on site" contenteditable="true">${esc(projectDuration(pr))}</span></b><p><span class="card-edit card-block-edit" role="textbox" aria-label="Edit project ${i+1} scope and outcome" data-project="${i}" data-project-field="detail" data-single="1" data-placeholder="Crew size, scope and result" contenteditable="true">${esc(pr.detail)}</span></p></div>`).join('')||'<div class="project-row"><span class="muted">No projects added yet — select Edit Employee to add one.</span></div>'}</div></div>
+<div class="qual-row"><b>VERIFIED<br>QUALIFICATIONS</b><div>${inlineField('qualifications',p.qualifications,'Verified qualifications','card-block-edit')}</div></div>
+<div class="section-space">${section('DEVELOPMENT PLAYBOOK')}<div class="card-section">${(p.playbook?.length?p.playbook:['','','']).map((v,i)=>`<div class="playbook-row"><span class="number">${i+1}</span>${inlineList('playbook',i,v,'Development step')}</div>`).join('')}</div></div>
+<div class="card-footer"><span>REVIEWED: <input type="month" class="card-month" aria-label="Reviewed date" data-field="reviewed" value="${esc(p.reviewed)}"></span><span class="footer-pipe">│</span><span>NEXT REVIEW: <input type="month" class="card-month" aria-label="Next review date" data-field="nextReview" value="${esc(nextReviewValue(p))}"></span></div><div class="confidential">HUWA EMPLOYEE PROFILE · CONFIDENTIAL: SUPERVISOR &amp; PEOPLE TEAM</div></div></article>`}
+function frontCard(p){return `<article class="card" aria-label="Front of ${esc(p.name)} player card">${topLogo()}<div class="front-body"><div class="front-brand"><div class="hr"></div><span>HUWA ENTERPRISES · FIELD LEADERSHIP</span><div class="hr"></div></div><div class="front-title">${inlineField('name',p.name,'Employee name')}</div><div class="front-position">${inlineField('role',p.role,'Position')} <span>|</span> ${inlineField('division',p.division,'Division')}</div><div class="front-stats"><div class="photo-box" data-action="quickPhoto" role="button" tabindex="0" aria-label="Change employee photo" title="Click to upload employee photo">${p.photo?`<img src="${p.photo}" alt="Portrait of ${esc(p.name)}">`:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="32" cy="16" r="11"/><path d="M9 60c0-31 46-31 46 0"/></svg><b>EMPLOYEE PHOTO</b><small style="font-size:9px;margin-top:5px">CLICK TO UPLOAD</small>'}</div><div class="front-statlist">${[['yearsConstruction','YEARS CONSTRUCTION'],['yearsLeadership','YEARS LEADERSHIP'],['hireDate','FULL YEARS WITH HUWA'],['crewLed','CREW MEMBERS LED']].map(([key,label])=>`<div class="front-stat"><strong>${key==='hireDate'?`<span id="tenureValue" class="tenure-value">${years(p.hireDate)}</span>`:inlineField(key,key==='yearsConstruction'||key==='yearsLeadership'?experienceValue(p,key):p[key],label)}</strong><span>${label}</span></div>`).join('')}</div></div><div class="market-bar"><b>MARKETS:</b> ${inlineField('markets',p.markets,'Markets','card-inverse-edit')}</div><div class="front-line"><b>BEST PROJECT FIT</b><div>${inlineField('bestFit',p.bestFit,'Best project fit','card-block-edit')}</div></div><div class="front-cols"><div class="front-mini">${section('CORE STRENGTHS')}<div class="list">${wrapList(p.strengths,'strengths','Core strength')}</div></div><div class="front-mini">${section('DEVELOPMENT PRIORITIES')}<div class="list">${wrapList(p.priorities,'priorities','Development priority')}</div></div></div><div class="front-line"><b>WORKING STYLE</b><div>${inlineField('workingStyle',p.workingStyle,'Working style','card-block-edit')}</div></div><div class="front-line"><b>NEXT-ROLE READINESS</b><div><b style="background:none;color:var(--orange);padding:0;font:15px Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.4px">${inlineField('readiness',p.readiness,'Next-role readiness')}</b><span style="margin-top:3px">${inlineField('readinessNext',p.readinessNext,'Next-role development step','card-block-edit')}</span></div></div><div class="front-foot">TRAVEL: ${inlineField('travel',p.travel,'Travel availability')} &nbsp; │ &nbsp; CAREER GOAL: ${inlineField('careerGoal',p.careerGoal,'Career goal')}</div><div class="confidential">ORIGINAL HIRE: <input type="date" class="card-date" data-field="hireDate" aria-label="Original hire date" value="${esc(p.hireDate)}"> &nbsp; · &nbsp; CLICK ANY UNDERLINED FIELD TO EDIT</div></div></article>`}
+function renderCards(){const p=emp();return `<div class="stage-top"><div><div class="eyebrow">EMPLOYEE PROFILE / ${esc(p.id.slice(-7).toUpperCase())}</div><h2 class="stage-title">${esc(p.name||'Unnamed Employee')} <span class="pill ${p.sample?'':'green'}">${p.sample?'READY TO COMPLETE':'PROFILE REVIEWED'}</span></h2><span class="small-label">${esc(p.role||'Position not entered')} · Original hire ${p.hireDate?new Date(p.hireDate+'T12:00:00').toLocaleDateString('en-US'):'not set'} · <b data-completion-value>${completion(p).done} of ${completion(p).total}</b> fields entered · ${esc(reviewNotice(p))}</span></div><div class="button-group"><button class="button" data-action="flip">↻ Flip</button><button class="button primary" data-page="edit">Edit Employee</button></div></div><div class="stage-wrap">${state.side==='front'?frontCard(p):backCard(p)}</div><p class="mini-step" style="text-align:center">Click any underlined field to type directly on the card. Click rating squares to set or clear tiers. Everything also appears in Edit Employee.</p>`}
+function field(label,key,value,type='text',span=''){
+ const hint=guide[key]||('Enter '+label.toLowerCase());
+ const help={hireDate:'HUWA years of service updates automatically from this date.',constructionStartDate:'Optional. Enter this and construction years calculate automatically unless manually overridden.',leadershipStartDate:'Optional. Enter this and leadership years calculate automatically unless manually overridden.',yearsConstruction:'Optional manual override. Otherwise uses construction career start date.',yearsLeadership:'Optional manual override. Otherwise uses leadership start date.',reviewed:'Sets a suggested next review six months later.',nextReview:'Automatically suggested six months after Reviewed; change to override.'}[key]||'';
+ const valueText=key==='nextReview'&&!hasValue(value)?nextReviewValue(emp()):value;
+ return `<div class="field ${span}"><label for="fld-${key}">${esc(label)}</label>${type==='textarea'?`<textarea id="fld-${key}" data-field="${key}" placeholder="${esc(hint)}">${esc(value??'')}</textarea>`:`<input id="fld-${key}" data-field="${key}" type="${type}" ${type==='number'?'min="0" step="1"':''} placeholder="${esc(hint)}" value="${esc(valueText??'')}">`}${help?`<div class="field-hint">${esc(help)}</div>`:''}</div>`;
+}
+function multiline(label,key,arr){const example=key==='strengths'?'Example: Grading, plan reading, leading crews…':key==='priorities'?'Example: Three-week planning, mentoring, scheduling…':'Example: Complete training, mentor an operator, lead a crew…';return `<div class="field"><label for="list-${key}">${esc(label)} (one per line)</label><textarea id="list-${key}" rows="5" data-list="${key}" placeholder="${esc(example)}">${esc((arr||[]).join('\n'))}</textarea></div>`}
+function editorScore(title,kind,defs,obj){return `<div class="editor-section"><h3>${title}</h3>${defs.map(([k,label])=>{const n=score(obj[k]);return `<div class="rating-editor-row"><label>${esc(label)}</label>${squares(kind,k,n)}<strong style="width:48px;text-align:right">${n?n+'/5':'—'}</strong></div>`}).join('')}</div>`}
+function renderEdit(){const p=emp();return `<section class="editor"><div class="editor-heading"><div><div class="eyebrow">Employee Record Editor</div><h2>${esc(p.name)} · ${esc(p.role)}</h2></div><div class="button-group"><button class="button" data-action="duplicate">Duplicate</button><button class="button primary" data-page="cards">← View Card</button></div></div><div class="notice"><strong>Blank profile, ready for entry.</strong> Ryan Hill, Superintendent, and his original hire date of September 25, 2017 are the only starting employee details. Gray examples show what belongs in each field without filling in any facts. HUWA tenure, optional experience from career start dates, project time on site, and next review suggestions calculate automatically. All changes autosave in your browser.</div>
+${automationPanel(p)}<div class="editor-section" style="border-top:0;padding-top:0"><h3>Employee Information</h3><div class="field-grid">${field('Full Name','name',p.name)}${field('Position / Role','role',p.role)}${field('Division / Specialty','division',p.division)}${field('Original Hire Date','hireDate',p.hireDate,'date')}${field('Years in Construction (manual override)','yearsConstruction',p.yearsConstruction,'number')}${field('Construction Career Start','constructionStartDate',p.constructionStartDate||'','date')}${field('Years in Leadership (manual override)','yearsLeadership',p.yearsLeadership,'number')}${field('Leadership Career Start','leadershipStartDate',p.leadershipStartDate||'','date')}${field('Crew Members Led','crewLed',p.crewLed,'number')}${field('Travel Availability','travel',p.travel)}${field('Markets','markets',p.markets)}${field('Career Goal','careerGoal',p.careerGoal)}${field('Best Project Fit','bestFit',p.bestFit,'textarea','span2')}${field('Working Style','workingStyle',p.workingStyle,'textarea','span2')}${field('Next-Role Readiness','readiness',p.readiness)}${field('Readiness Next Step','readinessNext',p.readinessNext,'textarea')}</div></div>
+<div class="editor-section"><h3>Core Strengths &amp; Development Priorities</h3><div class="field-grid">${multiline('Core Strengths','strengths',p.strengths)}${multiline('Development Priorities','priorities',p.priorities)}</div></div>
+${editorScore('HUWA Competency Scorecard','competency',competencyDefs.map(([key])=>[key,key]),p.competencies)}${editorScore('Equipment Tier Rankings · 1 Beginner / 5 Expert','equipment',equipmentDefs,p.equipment)}
+<div class="editor-section"><h3>Project Track Record</h3><div class="field-hint" style="margin:0 0 12px">Fill in the project name and scope. Start/end dates automatically calculate time on site; you can also type a manual duration.</div><div id="projectsEditor">${(p.projects||[]).map((pr,i)=>`<div class="record-edit"><div class="field-grid"><div class="field"><label>Project Name</label><input data-project="${i}" data-project-field="name" placeholder="Project name / work site" value="${esc(pr.name??'')}"></div><div class="field"><label>Time on Site · manual override (optional)</label><input data-project="${i}" data-project-field="duration" placeholder="Auto from dates, or enter e.g. 9 months" value="${esc(pr.duration??'')}"></div><div class="field span2"><label>Scope / Team / Outcome</label><textarea data-project="${i}" data-project-field="detail" placeholder="Crew size, work performed, safety / quality outcome">${esc(pr.detail??'')}</textarea></div></div><div class="project-dates"><div class="field"><label>Start Date</label><input type="date" data-project="${i}" data-project-field="startDate" value="${esc(pr.startDate??'')}"><div class="field-hint">When did the employee start on site?</div></div><div class="field"><label>End Date</label><input type="date" data-project="${i}" data-project-field="endDate" value="${esc(pr.endDate??'')}"><div class="field-hint">Leave blank only if ongoing or unknown.</div></div></div><label class="project-ongoing"><input type="checkbox" data-project="${i}" data-project-field="ongoing" ${pr.ongoing?'checked':''}> Still working on this project</label><div class="project-auto-hint">Calculated time on site: <strong data-project-auto-duration="${i}">${esc(projectDuration(pr)||'Enter start and end dates to calculate time on site')}</strong></div><button class="button danger" data-action="removeProject" data-index="${i}">Remove Project</button></div>`).join('')}</div><button class="button" data-action="addProject">+ Add Project</button></div>
+<div class="editor-section"><h3>Qualifications &amp; Development Playbook</h3><div class="field-grid">${field('Verified Qualifications / Certifications','qualifications',p.qualifications,'textarea','span2')}${multiline('Development Playbook','playbook',p.playbook)}<div>${field('Reviewed (YYYY-MM)','reviewed',p.reviewed,'month')}<button type="button" class="button" data-action="markReviewed" style="margin:0 0 10px">Mark Reviewed This Month</button>${field('Next Review (YYYY-MM)','nextReview',p.nextReview,'month')}</div></div></div>
+<div class="editor-section"><h3>Employee Photo &amp; Profile Status</h3><div class="photo-control"><div class="avatar" style="width:62px;height:62px;font-size:16px">${p.photo?`<img src="${p.photo}" alt="Current employee photo">`:'PHOTO'}</div><div><input id="employeePhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:225px;font-size:11px">${p.photo?'<button class="button" data-action="removePhoto" style="margin-top:5px">Remove Photo</button>':''}<div class="mini-step">Photos are resized before browser storage.</div></div></div><label style="display:block;margin-top:15px;font-size:12px"><input style="margin-right:7px" type="checkbox" data-sample ${p.sample?'':'checked'}>Mark profile details as reviewed</label><div class="mini-step">Only mark as reviewed after verifying all entered information against employee records.</div></div>
+<div class="button-group" style="margin-top:18px"><button class="button primary" data-page="cards">View Updated Card</button><button class="button" data-action="exportProfile">Export Profile</button><button class="button danger" data-action="deleteEmployee">Delete Employee</button></div></section>`}
+function renderTeams(){const t=team();if(!t)return '<section class="team-pane">No team selected.</section>';const crew=members(t);const ranked=crew.flatMap(p=>equipmentDefs.map(([key])=>score(p.equipment[key])).filter(Boolean));const average=ranked.length?(ranked.reduce((a,b)=>a+b,0)/ranked.length).toFixed(1):'—';return `<section class="team-pane"><div class="team-title-row"><div><div class="eyebrow">HUWA / Crew Assembly</div><h2>Team Builder</h2></div><button class="button primary" data-action="newTeam">+ New Team</button></div><div class="notice" style="margin-top:12px">Assemble a field team from employee cards. Changes to ratings immediately update this team's equipment coverage. Rankings are illustrative and do not replace required training or operator authorization.</div><div class="team-select-row"><label class="small-label">SELECT TEAM</label><select id="teamSelect">${state.teams.map(t=>`<option value="${esc(t.id)}" ${t.id===state.activeTeam?'selected':''}>${esc(t.name)}</option>`).join('')}</select><button class="button danger" data-action="deleteTeam" ${state.teams.length===1?'disabled':''}>Delete Team</button></div><div class="field" style="max-width:470px;margin-top:13px"><label for="teamName">Team Name</label><input class="team-input" id="teamName" placeholder="Crew name or project team" value="${esc(t.name)}"></div><div class="metric-grid"><div class="metric-box"><span class="eyebrow">Team Members</span><b>${crew.length}</b><span class="tiny muted">Assigned personnel</span></div><div class="metric-box"><span class="eyebrow">Avg. Equipment Tier</span><b>${average}<span style="font-size:13px"> /5</span></b><span class="tiny muted">Across all four categories</span></div><div class="metric-box"><span class="eyebrow">Leadership Roles</span><b>${crew.filter(x=>/foreman|superintendent|manager|lead/i.test(x.role)).length}</b><span class="tiny muted">Role classification from profile</span></div></div>
+<div class="team-section"><div class="title-row"><h3 style="margin:0;font-size:16px">Crew Roster</h3><span class="team-badge">${crew.length} selected of ${state.employees.length}</span></div>${state.employees.map(p=>{const selected=t.members.includes(p.id);return `<div class="roster-row"><div style="display:flex;align-items:center;gap:10px"><span class="avatar">${p.photo?`<img src="${p.photo}" alt="">`:esc((p.name||'??').split(' ').map(a=>a[0]).slice(0,2).join('').toUpperCase())}</span><div><div class="roster-title">${esc(p.name)} <span class="pill ${selected?'blue':''}">${selected?'ASSIGNED':'AVAILABLE'}</span></div><div class="tiny muted">${esc(p.role)} · With HUWA ${years(p.hireDate)} years</div></div></div><div class="button-group"><button class="button flat" data-action="viewPerson" data-id="${esc(p.id)}">Card</button><button class="button ${selected?'':'primary'}" data-action="toggleTeamMember" data-id="${esc(p.id)}">${selected?'Remove':'Add to Team'}</button></div></div>`}).join('')}</div>
+<div class="team-section"><div class="title-row"><h3 style="font-size:16px;margin:5px 0">Equipment Coverage</h3><span class="tiny muted">Number of crew members tier 4 or 5</span></div>${equipmentDefs.map(([key,label])=>{const qualified=crew.filter(p=>+p.equipment[key]>=4).length;const scores=crew.map(p=>score(p.equipment[key])).filter(Boolean);const avg=scores.length?Math.round(scores.reduce((a,v)=>a+v,0)/scores.length):0;return `<div class="coverage-row"><strong>${esc(label)}</strong>${squares('readonly',key,avg)}<div class="rating-value">${qualified} advanced</div></div>`}).join('')}</div><div class="team-section"><button class="button primary" data-action="exportTeam">Export Team Roster ↓</button> <button class="button" data-action="printRoster">Print Team</button><p class="mini-step">Team coverage is based on the editable equipment tier ratings, not verified machine certifications.</p></div></section>`}
+function renderDirectory(){const list=state.employees.filter(p=>(p.name+' '+p.role).toLowerCase().includes(filter.toLowerCase()));$('#directory').innerHTML=list.length?list.map(p=>`<button class="emp-item ${p.id===state.activeId?'active':''}" data-employee="${esc(p.id)}"><div class="avatar">${p.photo?`<img src="${p.photo}" alt="">`:esc((p.name||'??').split(' ').map(a=>a[0]).slice(0,2).join('').toUpperCase())}</div><div style="min-width:0"><div class="emp-item-name">${esc(p.name||'Enter employee name')}</div><div class="emp-item-sub">${esc(p.role)}</div></div></button>`).join(''):'<div class="empty">No matching employees</div>';$('#staffBadge').textContent=String(state.employees.length).padStart(2,'0')}
+function render(){if(!state.employees.some(p=>p.id===state.activeId))state.activeId=state.employees[0].id;if(!state.teams.some(t=>t.id===state.activeTeam))state.activeTeam=state.teams[0].id;const main=$('#mainScreen');main.innerHTML=state.page==='edit'?renderEdit():state.page==='teams'?renderTeams():renderCards();app.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));app.querySelectorAll('[data-side]').forEach(b=>b.classList.toggle('on',b.dataset.side===state.side));renderDirectory();$('#teamNum').textContent=members().length;$('#sidebarTeamName').textContent=team().name;$('#savedText').textContent=persisted?'Changes saved in this browser':'Session only — use Export Data'}
+let toastTimer;function notify(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+function exportJSON(obj,name){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Exported '+name)}
+function uid(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function addEmployee(){const p=defaultEmployee();p.id=uid('emp');p.name='';p.role='';p.division='';p.hireDate='';p.photo='';p.sample=true;p.projects=[{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''},{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''},{name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''}];state.employees.push(p);state.activeId=p.id;state.page='edit';save();render();notify('Blank employee card created')}
+function duplicate(){const p=structuredClone(emp());p.id=uid('emp');p.name='Copy of '+p.name;p.photo='';p.sample=true;state.employees.push(p);state.activeId=p.id;save();render();notify('Employee card duplicated')}
+function delEmployee(){if(state.employees.length===1){notify('At least one employee is required');return}if(!confirm('Delete this employee card and remove them from all teams?'))return;state.employees=state.employees.filter(p=>p.id!==state.activeId);state.teams.forEach(t=>t.members=t.members.filter(id=>id!==state.activeId));state.activeId=state.employees[0].id;state.page='cards';save();render()}
+
+ // Opened reports receive an immediate update signal from the owner tab, then
+ // request a fresh snapshot. This is live ONLY while the owner tab is open.
+ // A file:// report is NOT a public, cross-device URL; hosting is required for NFC use.
+const reportHashPrefix='huwa-report=';
+function reportLinkFor(id){return location.href.split('#')[0]+'#'+reportHashPrefix+encodeURIComponent(id)}
+function openReport(){
+ const selected=emp();
+ if(!selected){notify('Choose an employee first');return}
+ const sync=sessionKey();
+  const link=reportLinkFor(selected.id)+'&sync='+encodeURIComponent(sync);
+  const opened=window.open(link,'_blank');
+  if(!opened){notify('Please allow pop-ups to open the live report');return}
+  reportTabs.set(opened,{id:selected.id,sync});
+}
+function localProfileForReport(id){
+ try{
+  const raw=localStorage.getItem(STORAGE);
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed.employees))return null;
+  return parsed.employees.find(p=>p&&p.id===id)||null;
+ }catch{return null}
+}
+function reportSafeCardMarkup(p,side){
+ const tmpl=document.createElement('template');
+ tmpl.innerHTML=side==='front'?frontCard(p):backCard(p);
+ // Convert every editable piece into inert text; no edit handlers are bound in report mode.
+ tmpl.content.querySelectorAll('[contenteditable]').forEach(el=>{
+  el.removeAttribute('contenteditable');el.removeAttribute('role');el.removeAttribute('tabindex');
+  el.removeAttribute('title');el.removeAttribute('data-inline-field');el.removeAttribute('data-inline-list');
+  el.removeAttribute('data-list');el.removeAttribute('data-project');el.removeAttribute('data-project-field');
+  el.removeAttribute('data-field');el.removeAttribute('data-single');
+  el.removeAttribute('aria-label');
+ });
+ tmpl.content.querySelectorAll('.rating-seg').forEach(el=>{
+  const span=document.createElement('span');
+  span.className=el.className;
+  span.setAttribute('aria-hidden','true');
+  el.replaceWith(span);
+ });
+ tmpl.content.querySelectorAll('input').forEach(input=>{
+  const span=document.createElement('span');
+  span.className='report-date';
+  const v=input.value;
+  if(input.type==='month')span.textContent=dateShort(v);
+  else if(input.type==='date'){
+   const date=v?new Date(v+'T12:00:00'):null;
+   span.textContent=date&&!isNaN(date.getTime())?date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'—';
+  }else span.textContent=v||'—';
+  input.replaceWith(span);
+ });
+ tmpl.content.querySelectorAll('[data-action]').forEach(el=>{
+  el.removeAttribute('data-action');el.removeAttribute('role');el.removeAttribute('tabindex');
+  el.removeAttribute('title');el.removeAttribute('aria-label');
+ });
+ tmpl.content.querySelectorAll('.photo-box small').forEach(el=>{
+  if(el.textContent.includes('CLICK TO UPLOAD'))el.remove();
+ });
+ tmpl.content.querySelectorAll('.clicknote').forEach(el=>{el.textContent='EQUIPMENT TIER RANKINGS · 1 BEGINNER · 5 EXPERT'});
+ tmpl.content.querySelectorAll('.confidential').forEach(el=>{
+  el.textContent=side==='front'?'HUWA ENTERPRISES · EMPLOYEE PLAYER CARD · READ-ONLY':'HUWA EMPLOYEE PROFILE · CONFIDENTIAL: SUPERVISOR & PEOPLE TEAM';
+ });
+ // The internal print/report contains the same card fields but none can be changed.
+ return tmpl.innerHTML;
+}
+ function startReportMode(employeeId,sync){
+  document.body.classList.add('report-mode','report-view');
+  let activeReportSide='front';
+  let displayedSignature=null;
+  let connectionEstablished=false;
+  let fromEditor=null;
+  const report=document.getElementById('app');
+  function liveIndicator(){
+   const indicator=report.querySelector('#reportLiveStatus');
+   if(!indicator)return;
+   indicator.classList.toggle('connected',connectionEstablished);
+   indicator.querySelector('.report-live-label').textContent=connectionEstablished?'Connected to editor · changes appear instantly':'Live local report · awaiting edits';
+  }
+  function displayProfile(p){
+   const signature=JSON.stringify(p);
+   if(signature===displayedSignature&&report.querySelector('.report-shell')){liveIndicator();return}
+   displayedSignature=signature;
+   if(!p){
+    report.innerHTML=`<div class="report-warning"><h2 style="margin-top:0">HUWA live report unavailable</h2><p>This employee's saved card was not found in this browser. Open the report from the <strong>Generate Live Report</strong> button in your local HUWA editor, using the same file and browser.</p><p style="font-size:12px;color:#64758a">This local HTML file does not connect to a shared online database. If you moved or renamed it, import your saved JSON backup into that copy.</p></div>`;
+    return;
+   }
+   document.title=p.name+' | HUWA Live Player Card (Read Only)';
+   report.innerHTML=`<div class="report-shell">
+    <div class="report-header"><div class="report-header-lockup"><img alt="HUWA Enterprises logo" src="${logo}"><div><strong>EMPLOYEE PLAYER CARD</strong><span>LIVE REPORT · READ-ONLY</span></div></div><div class="report-actions"><button type="button" class="button" data-report-action="copy">Copy Report Link</button><button type="button" class="button primary" data-report-action="print">Print / Save PDF</button></div></div>
+    <div class="report-toolbar"><div><div class="report-employee">${esc(p.name||'Employee Card')}</div><div class="report-subtitle">${esc(p.role||'Position not entered')} · HUWA Enterprises · Standalone card</div><div id="reportLiveStatus" class="report-live-state" role="status"><span class="report-live-dot"></span><span class="report-live-label"></span></div></div><div class="report-segment" role="group" aria-label="Choose player card side"><button type="button" data-report-side="front" class="${activeReportSide==='front'?'active':''}" aria-pressed="${activeReportSide==='front'}">Front</button><button type="button" data-report-side="back" class="${activeReportSide==='back'?'active':''}" aria-pressed="${activeReportSide==='back'}">Back</button></div></div>
+    <div class="report-hint">This read-only card updates automatically as you save changes in the owner tab on this computer. Keep both tabs open for instant syncing. <strong>Print / Save PDF</strong> includes both sides as a fixed snapshot, not a live file.</div>
+    <div id="reportFront" class="report-page ${activeReportSide==='front'?'active':''}" aria-hidden="${activeReportSide!=='front'}">${reportSafeCardMarkup(p,'front')}</div>
+    <div id="reportBack" class="report-page ${activeReportSide==='back'?'active':''}" aria-hidden="${activeReportSide!=='back'}">${reportSafeCardMarkup(p,'back')}</div>
+    <div id="reportToast" class="report-toast" role="status" style="text-align:center;font-size:11px;color:#55708b;padding:12px"></div>
+   </div>`;
+   liveIndicator();
+   report.querySelectorAll('[data-report-side]').forEach(btn=>btn.addEventListener('click',()=>{
+    activeReportSide=btn.dataset.reportSide;
+    report.querySelectorAll('[data-report-side]').forEach(b=>{b.classList.toggle('active',b.dataset.reportSide===activeReportSide);b.setAttribute('aria-pressed',String(b.dataset.reportSide===activeReportSide))});
+    [['reportFront','front'],['reportBack','back']].forEach(([id,side])=>{const el=document.getElementById(id);el.classList.toggle('active',side===activeReportSide);el.setAttribute('aria-hidden',String(side!==activeReportSide))});
+   }));
+   report.querySelector('[data-report-action="print"]').addEventListener('click',()=>window.print());
+   report.querySelector('[data-report-action="copy"]').addEventListener('click',async()=>{
+    // Copy the employee's stable card URL, not this tab's temporary sync token.
+    const link=reportLinkFor(employeeId);
+    const status=document.getElementById('reportToast');
+    try{await navigator.clipboard.writeText(link);status.textContent='Local report link copied. It opens on this computer only.'}
+    catch{
+     const el=document.createElement('textarea');el.value=link;el.style.position='fixed';el.style.left='-10000px';document.body.appendChild(el);el.select();
+     const copied=document.execCommand('copy');el.remove();
+     status.textContent=copied?'Local report link copied.':'Copy the report address from your browser bar (remove the &sync= part).';
+    }
+   });
+  }
+  function reloadFromBrowser(){
+   const p=localProfileForReport(employeeId);
+   // Locally shared storage is a fallback for reports reopened by a bookmark.
+   // Don't let a possibly isolated file:// storage shadow a newer owner push.
+   if(p){fromEditor=p;displayProfile(p)}
+   else if(!fromEditor)displayProfile(null);
+  }
+  function requestOwnerSnapshot(){
+   if(!sync||!window.opener)return;
+   try{window.opener.postMessage({type:REPORT_REQUEST,employeeId,sync},'*')}catch(_e){}
+  }
+  window.addEventListener('message',event=>{
+   if(!window.opener||event.source!==window.opener)return;
+   const msg=event.data;
+   if(!msg||msg.employeeId!==employeeId||msg.sync!==sync)return;
+   if(msg.type===REPORT_INVALIDATE){requestOwnerSnapshot();return}
+   if(msg.type===REPORT_SNAPSHOT){
+    connectionEstablished=true;
+    fromEditor=msg.profile||null;
+    displayProfile(fromEditor);
+   }
+  });
+  // Previously copied links still refresh from browser storage in the same browser.
+  window.addEventListener('storage',event=>{if(event.key===STORAGE)reloadFromBrowser()});
+  if(reportChannel)reportChannel.addEventListener('message',event=>{
+   const msg=event.data;
+   if(msg&&msg.type===REPORT_INVALIDATE&&Array.isArray(msg.employeeIds)&&msg.employeeIds.includes(employeeId)){
+    if(sync&&window.opener)requestOwnerSnapshot();else reloadFromBrowser();
+   }
+  });
+  reloadFromBrowser();
+  requestOwnerSnapshot();
+  // Fall back to checking saved storage if the report tab was bookmarked and
+  // has no opener, or when browser file:// isolation blocks cross-tab events.
+  if(!sync||!window.opener){
+   let previousRaw=null;
+   try{previousRaw=localStorage.getItem(STORAGE)}catch(_e){}
+   window.setInterval(()=>{
+    let currentRaw=null;try{currentRaw=localStorage.getItem(STORAGE)}catch(_e){}
+    if(currentRaw!==previousRaw){previousRaw=currentRaw;reloadFromBrowser()}
+   },2500);
+  }
+ }
+
+function onAction(action,elem){const p=emp();switch(action){case 'markReviewed':{const d=new Date();emp().reviewed=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}save();render();notify('Review date recorded; next review suggested automatically');break;case 'liveReport':openReport();break;case 'addEmployee':addEmployee();break;case 'duplicate':duplicate();break;case 'deleteEmployee':delEmployee();break;case 'flip':state.side=state.side==='back'?'front':'back';state.page='cards';save();render();break;case 'print':state.page='cards';render();window.print();break;case 'reset':if(confirm('Reset to the blank Ryan Hill starter? This will erase changes in this browser.')){state=seed();save();render();notify('Blank starter restored')}break;case 'export':exportJSON({app:'HUWA Player Card Demo',version:4,exportedAt:new Date().toISOString(),data:{employees:state.employees,teams:state.teams,activeId:state.activeId,activeTeam:state.activeTeam}},'HUWA_Player_Cards_Backup.json');break;case 'import':$('#importFile').click();break;case 'exportProfile':exportJSON({app:'HUWA Player Card Demo',employee:p},'HUWA_'+p.name.replace(/[^A-Za-z0-9]+/g,'_')+'_Profile.json');break;case 'addProject':p.projects.push({name:'',startDate:'',endDate:'',ongoing:false,duration:'',detail:''});save();render();break;case 'removeProject':p.projects.splice(+elem.dataset.index,1);save();render();break;case 'quickPhoto':state.page='edit';render();$('#employeePhoto').click();break;case 'removePhoto':p.photo='';save();render();break;case 'newTeam':{const t={id:uid('team'),name:'New Field Crew',members:[]};state.teams.push(t);state.activeTeam=t.id;save();render();notify('New team created');break}case 'deleteTeam':if(state.teams.length<=1)return;if(confirm('Delete this team? Employee profiles will remain.')){state.teams=state.teams.filter(t=>t.id!==state.activeTeam);state.activeTeam=state.teams[0].id;save();render()}break;case 'toggleTeamMember':{const t=team(),id=elem.dataset.id;t.members=t.members.includes(id)?t.members.filter(x=>x!==id):[...t.members,id];save();render();break}case 'viewPerson':state.activeId=elem.dataset.id;state.page='cards';state.side='back';save();render();break;case 'exportTeam':exportJSON({app:'HUWA Team Roster',team:team(),employees:members()},'HUWA_'+team().name.replace(/[^A-Za-z0-9]+/g,'_')+'_Team.json');break;case 'printRoster':window.print();break;default:break}}
+app.addEventListener('click',ev=>{const bar=ev.target.closest('[data-level]');if(bar){const kind=bar.dataset.kind,key=bar.dataset.key,val=+bar.dataset.level;if(kind==='readonly')return;const p=emp();if(kind==='equipment'&&Object.prototype.hasOwnProperty.call(p.equipment,key)){p.equipment[key]=score(p.equipment[key])===val?null:val}else if(kind==='competency'&&Object.prototype.hasOwnProperty.call(p.competencies,key)){p.competencies[key]=score(p.competencies[key])===val?null:val}else return;save();render();return}
+const pg=ev.target.closest('[data-page]');if(pg){state.page=pg.dataset.page;save();render();return}const sd=ev.target.closest('[data-side]');if(sd){state.side=sd.dataset.side;state.page='cards';save();render();return}const person=ev.target.closest('[data-employee]');if(person){state.activeId=person.dataset.employee;state.page='cards';save();render();return}const act=ev.target.closest('[data-action]');if(act){onAction(act.dataset.action,act);return}});
+app.addEventListener('input',ev=>{const el=ev.target;if(el.matches('#search')){filter=el.value;renderDirectory();return}if(el.hasAttribute('data-inline-field')){emp()[el.dataset.inlineField]=el.textContent.replace(/\u00a0/g,' ').trim();save();updateAutoHints();return}if(el.hasAttribute('data-inline-list')){const key=el.dataset.inlineList,i=+el.dataset.index;emp()[key][i]=el.textContent.trim();save();updateAutoHints();return}if(el.hasAttribute('data-field')){const key=el.dataset.field;const val=el.value;if(key==='nextReview'&&val===nextReviewValue({...emp(),nextReview:''})){emp()[key]=''}else{emp()[key]=val}save();updateAutoHints();return}if(el.hasAttribute('data-list')){emp()[el.dataset.list]=el.value.split('\n');save();updateAutoHints();return}if(el.hasAttribute('data-project')){const pr=emp().projects[+el.dataset.project];if(pr){pr[el.dataset.projectField]=el.dataset.projectField==='ongoing'?el.checked:(el.hasAttribute('contenteditable')?el.textContent.trim():el.value);save();updateAutoHints()}return}if(el.matches('#teamName')){team().name=el.value;$('#sidebarTeamName').textContent=el.value;save();return}});
+app.addEventListener('change',ev=>{const el=ev.target;if(el.matches('#teamSelect')){state.activeTeam=el.value;save();render();return}if(el.hasAttribute('data-project')&&el.dataset.projectField==='ongoing'){const pr=emp().projects[+el.dataset.project];if(pr){pr.ongoing=el.checked;save();updateAutoHints()}return}if(el.hasAttribute('data-sample')){emp().sample=!el.checked;save();render();return}if(el.matches('#employeePhoto')){const file=el.files[0];if(!file)return;if(!file.type.startsWith('image/'))return notify('Choose a JPG, PNG or WebP photo');const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const can=document.createElement('canvas');const max=650,scale=Math.min(1,max/Math.max(img.width,img.height));can.width=Math.max(1,Math.round(img.width*scale));can.height=Math.max(1,Math.round(img.height*scale));can.getContext('2d').drawImage(img,0,0,can.width,can.height);emp().photo=can.toDataURL('image/jpeg',.80);URL.revokeObjectURL(url);save();render();notify('Photo updated')};img.onerror=()=>{URL.revokeObjectURL(url);notify('Unable to open image')};img.src=url;return}if(el.matches('#importFile')){const file=el.files[0];if(!file)return;const fr=new FileReader();fr.onload=()=>{try{const raw=JSON.parse(fr.result);const content=raw.data||raw;if(!Array.isArray(content.employees)||!Array.isArray(content.teams)||!content.employees.length||!content.teams.length)throw Error('Missing employees or teams');if(!confirm('Replace the current demo with the imported HUWA data?'))return;state={...seed(),...content,page:'cards',side:'back'};save();render();notify('Imported data successfully')}catch(e){notify('Import failed: invalid player-card JSON')}finally{el.value=''}};fr.readAsText(file);return}});
+app.addEventListener('keydown',ev=>{const el=ev.target;
+ if(el.matches('[contenteditable="true"]')&&ev.key==='Enter'&&el.dataset.single==='1'){ev.preventDefault();el.blur()}
+ if((ev.key==='Enter'||ev.key===' ')&&el.matches('.photo-box[role="button"]')){ev.preventDefault();el.click()}
+});
+app.addEventListener('paste',ev=>{const el=ev.target;if(!el.matches('[contenteditable="true"]'))return;ev.preventDefault();const content=ev.clipboardData.getData('text/plain').replace(/[\r\n]+/g,' ');document.execCommand('insertText',false,content)});
+app.addEventListener('change',ev=>{const el=ev.target;if(el.matches('.card-date,.card-month')){emp()[el.dataset.field]=el.value;save();render()}});
+app.addEventListener('focusout',ev=>{if(ev.target.matches('[contenteditable="true"]')){if(!ev.target.textContent.trim()){ev.target.replaceChildren();}renderDirectory()}});
+// The report URL is a bookmarkable view of this SAME file, never an online hosted URL.
+ const reportHash=location.hash.startsWith('#')?location.hash.slice(1):'';
+ let requestedReportId=null,requestedSync=null;
+ try{
+  const params=new URLSearchParams(reportHash);
+  requestedReportId=params.get('huwa-report');
+  requestedSync=params.get('sync');
+ }catch{}
+ if(requestedReportId){startReportMode(requestedReportId,requestedSync)}else{save();render()}
+})();
+</script>
+</body>
+</html>
