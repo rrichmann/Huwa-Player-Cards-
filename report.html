@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUWA | Employee Player Card</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;background:#edf1f5;color:#18304b}*{box-sizing:border-box}body{margin:0}header{background:#142a49;color:#fff;border-bottom:4px solid #ee6b16;padding:17px 20px}header .brand{max-width:850px;margin:auto;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:13px}header .logo{background:#0059b3;padding:9px;border-radius:3px}.shell{max-width:850px;margin:25px auto;padding:0 16px}.meta{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#687b91}h1{font-size:27px;letter-spacing:-.6px;margin:8px 0}p{color:#65788c;line-height:1.55}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}.buttons{display:flex;gap:8px}.button{border:1px solid #d5dfeb;background:#fff;color:#172d48;border-radius:5px;padding:10px 14px;cursor:pointer;font-weight:700}.button:disabled{opacity:.5;cursor:not-allowed}.button.active{background:#142a49;color:#fff;border-color:#142a49}.card{border:1px solid #dce3ec;background:#fff;box-shadow:0 8px 26px #142a4915;border-radius:8px;overflow:hidden}.banner{background:#142a49;color:white;border-bottom:5px solid #ee6b16;padding:22px}.banner h2{font-size:27px;margin:8px 0}.banner p{color:#c9d7e7;margin:0}.info{padding:21px 24px}.group{border-bottom:1px solid #e2e8f0;padding:14px 0}.group:last-child{border:0}.group label{display:block;color:#74869a;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}.group strong{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}.missing{color:#9ba8b7;font-style:italic}.state{background:#fff;border-left:4px solid #ee6b16;padding:20px;line-height:1.6;border-radius:5px}.foot{font-size:11px;margin:16px 0;color:#708197}.hidden{display:none!important}@media print{header,.toolbar,.foot{display:none}.shell{max-width:100%;margin:0;padding:0}.card{box-shadow:none}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><header><div class="brand"><span class="logo">HUWA</span><span>ENTERPRISES <small style="display:block;font-size:10px;color:#c4d2e2;margin-top:3px">FIELD PERSONNEL · PLAYER CARD</small></span></div></header>
+<main class="shell"><div class="meta">HUWA / Employee profile</div><h1>Read-only Player Card</h1><p>Field information published by HUWA Enterprises.</p>
+<div class="toolbar"><div class="buttons"><button id="front" class="button active" type="button">Front</button><button id="back" class="button" type="button">Back</button></div><button id="print" class="button" onclick="window.print()" disabled>Print / PDF</button></div>
+<div id="loading" class="state" role="status">Loading player card...</div>
+<article id="card" class="card hidden"><div class="banner"><div class="meta" style="color:#b8cce2">HUWA · Read-only workforce report</div><h2 id="name"></h2><p id="role"></p></div>
+<div id="frontContent" class="info"><div class="group"><label>Division</label><strong id="division"></strong></div><div class="group"><label>Markets / Specialties</label><strong id="markets"></strong></div><div class="group"><label>Best-fit work</label><strong id="bestFit"></strong></div></div>
+<div id="backContent" class="info hidden"><div class="group"><label>Published profile</label><strong id="published"></strong></div><div class="group"><label>Card reference</label><strong id="cardId"></strong></div><div class="group"><label>Last updated</label><strong id="updated"></strong></div><div class="group"><label>Internal records</label><strong>Not publicly displayed</strong></div></div></article>
+<p class="foot">This public view does not expose internal performance scores, project history, private notes, photographs or employment records. Only authorized owners can publish approved information. Updates are checked when the page loads and periodically while open.</p></main>
+<script>
+"use strict";
+const $=x=>document.getElementById(x),id=new URLSearchParams(location.search).get("id");
+let side="front",loading=false;
+function showSide(s){side=s;for(const x of ["front","back"]){$(x).classList.toggle("active",x===s);$(x+"Content").classList.toggle("hidden",x!==s)}}
+$("front").onclick=()=>showSide("front");$("back").onclick=()=>showSide("back");
+function setField(k,v){const el=$(k);el.textContent=v||"Not provided";el.classList.toggle("missing",!v)}
+async function refresh(){if(!id||!/^[a-zA-Z0-9_-]{1,80}$/.test(id)){$("loading").textContent="Invalid player-card link.";return}if(loading)return;loading=true;try{
+const response=await fetch("/.netlify/functions/card-public?id="+encodeURIComponent(id),{cache:"no-store"});
+if(!response.ok)throw Error(response.status===404?"This player card has not been published.":response.status===503?"Public card service is not enabled yet.":"Could not load this player card.");
+const p=await response.json();for(const k of ["name","role","division","markets","bestFit"])setField(k,p[k]);setField("published",p.name? p.name+" · "+(p.role||"HUWA employee"):"HUWA employee");setField("cardId",p.id);setField("updated",p.updatedAt?new Date(p.updatedAt).toLocaleString():"");
+$("loading").classList.add("hidden");$("card").classList.remove("hidden");$("print").disabled=false;document.title=(p.name||"Employee")+" | HUWA Player Card";
+}catch(e){if($("card").classList.contains("hidden")){$("loading").textContent=e.message}else{$("loading").textContent="Unable to check for updates. Showing the last loaded card.";$("loading").classList.remove("hidden")}}finally{loading=false}}
+refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);
+</script></body></html>
