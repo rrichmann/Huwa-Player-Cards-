@@ -1,0 +1,7 @@
+# This repository currently contains no application code (only README.md),
+# so there is no framework, package manager or build step. The repository
+# root is published as-is. Once the app is added, update `command` and
+# `publish` to match its build tool.
+[build]
+  publish = "."
+  command = ""
