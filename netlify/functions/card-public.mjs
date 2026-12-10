@@ -1,4 +1,4 @@
-import { cardIdValid, json, publicCard, store } from "./_card-data.mjs";
+import { cardIdValid, json, publicCard, store } from "../lib/card-data.mjs";
 
 export default async (request) => {
   if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
