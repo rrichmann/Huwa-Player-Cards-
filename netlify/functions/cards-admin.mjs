@@ -1,4 +1,4 @@
-import { allowAdmin, cardIdValid, json, sameOrigin, store } from "./_card-data.mjs";
+import { allowAdmin, cardIdValid, json, sameOrigin, store } from "../lib/card-data.mjs";
 
 // ADMIN BACKEND ONLY. Do not use the bearer token in public browser JavaScript.
 // This API is intentionally not wired into the UI until a proper owner login is implemented.
