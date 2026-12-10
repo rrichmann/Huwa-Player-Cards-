@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { cardIdValid, publicCard } from "../netlify/functions/_card-data.mjs";
+import { cardIdValid, publicCard } from "../netlify/lib/card-data.mjs";
 test("strict IDs reject traversal and URL fragments", () => {
   assert.equal(cardIdValid("emp-ryan-hill"), true);
   for (const s of ["../../secret", "a/b", "", "x?foo=1", "a b", "<script>"]) assert.equal(cardIdValid(s), false);
