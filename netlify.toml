@@ -1,0 +1,5 @@
+# Static site: plain HTML, CSS and JavaScript with no framework or build step.
+# Netlify publishes the `public` folder as-is.
+[build]
+  publish = "public"
+  command = ""

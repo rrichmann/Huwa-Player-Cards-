@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Huwa Player Cards</title>
+    <meta name="description" content="The Huwa squad as a deck of collectible player cards." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2a24'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='900' font-size='20' text-anchor='middle' fill='%23e4572e'%3EH%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Familjen+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead__mark">
+        <span class="masthead__kicker" id="season">Season</span>
+        <h1 class="masthead__title"><span id="team-name">Huwa</span><em>Player Cards</em></h1>
+      </div>
+      <p class="masthead__note">
+        <span id="squad-count">0</span> players in the deck. Tap a card to turn it over for ratings and a scouting note.
+      </p>
+    </header>
+
+    <section class="controls" aria-label="Filter and sort players">
+      <div class="chips" role="group" aria-label="Position" id="chips"></div>
+      <div class="controls__right">
+        <label class="search">
+          <span class="visually-hidden">Search players</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <input type="search" id="search" placeholder="Search name or country" autocomplete="off" />
+        </label>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="number">Shirt number</option>
+            <option value="overall">Overall rating</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <main>
+      <ol class="deck" id="deck" aria-live="polite"></ol>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <rect x="18" y="10" width="48" height="68" rx="6" transform="rotate(-9 42 44)" />
+          <rect x="54" y="10" width="48" height="68" rx="6" transform="rotate(8 78 44)" />
+        </svg>
+        <p class="empty__title" id="empty-title">No players match</p>
+        <p class="empty__body" id="empty-body">Try another position or clear the search.</p>
+        <button type="button" class="empty__reset" id="reset">Show everyone</button>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Huwa Player Cards</span>
+      <span>Roster lives in <code>players.js</code></span>
+    </footer>
+
+    <script src="players.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

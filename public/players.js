@@ -1,0 +1,131 @@
+// Player roster shown on the site.
+// Edit this list to add, remove or change players. Every field is optional
+// except `name`. `stats` values are ratings from 0 to 99, and `photo` can be
+// an image URL; without one, the card draws a monogram portrait instead.
+window.HUWA_TEAM = {
+  name: "Huwa",
+  season: "2026 / 27",
+};
+
+window.HUWA_PLAYERS = [
+  {
+    name: "Tomasz Okonkwo-Reyes",
+    number: 1,
+    position: "Goalkeeper",
+    nationality: "Poland",
+    height: "1.93 m",
+    foot: "Right",
+    bio: "Commands the box like a lighthouse keeper. Saved four penalties last season, three of them diving left.",
+    stats: [
+      { label: "Reflexes", value: 86 },
+      { label: "Handling", value: 81 },
+      { label: "Distribution", value: 72 },
+      { label: "Positioning", value: 79 },
+    ],
+  },
+  {
+    name: "Ilse Marchetti",
+    number: 4,
+    position: "Defender",
+    nationality: "Italy",
+    height: "1.81 m",
+    foot: "Left",
+    bio: "Reads the game two passes ahead. Rarely goes to ground, rarely needs to.",
+    stats: [
+      { label: "Tackling", value: 84 },
+      { label: "Marking", value: 82 },
+      { label: "Heading", value: 77 },
+      { label: "Passing", value: 69 },
+    ],
+  },
+  {
+    name: "Kwame Ashby",
+    number: 5,
+    position: "Defender",
+    nationality: "Ghana",
+    height: "1.88 m",
+    foot: "Right",
+    bio: "Club captain. Has started 112 consecutive league matches and complains about every single substitution board.",
+    stats: [
+      { label: "Tackling", value: 79 },
+      { label: "Marking", value: 85 },
+      { label: "Heading", value: 88 },
+      { label: "Passing", value: 63 },
+    ],
+  },
+  {
+    name: "Saoirse Lindqvist",
+    number: 8,
+    position: "Midfielder",
+    nationality: "Ireland",
+    height: "1.70 m",
+    foot: "Both",
+    bio: "The metronome. Completed 91.4% of her passes and still found time to lead the squad in distance covered.",
+    stats: [
+      { label: "Passing", value: 89 },
+      { label: "Vision", value: 86 },
+      { label: "Stamina", value: 91 },
+      { label: "Shooting", value: 66 },
+    ],
+  },
+  {
+    name: "Rafael Duvall",
+    number: 10,
+    position: "Midfielder",
+    nationality: "Brazil",
+    height: "1.74 m",
+    foot: "Left",
+    bio: "Plays with the outside of his boot more than the inside. Nobody has convinced him to stop, and nobody should.",
+    stats: [
+      { label: "Passing", value: 83 },
+      { label: "Vision", value: 90 },
+      { label: "Dribbling", value: 88 },
+      { label: "Shooting", value: 74 },
+    ],
+  },
+  {
+    name: "Mei Halvorsen",
+    number: 14,
+    position: "Midfielder",
+    nationality: "Norway",
+    height: "1.66 m",
+    foot: "Right",
+    bio: "Breaks up play, then sprints forty metres to start the next attack. Seventeen interceptions in her last six matches.",
+    stats: [
+      { label: "Tackling", value: 81 },
+      { label: "Stamina", value: 87 },
+      { label: "Passing", value: 76 },
+      { label: "Pace", value: 78 },
+    ],
+  },
+  {
+    name: "Dario Nakamura",
+    number: 9,
+    position: "Forward",
+    nationality: "Japan",
+    height: "1.79 m",
+    foot: "Right",
+    bio: "Finishes first-time or not at all. Twenty-three goals from thirty-one shots on target.",
+    stats: [
+      { label: "Finishing", value: 91 },
+      { label: "Pace", value: 82 },
+      { label: "Heading", value: 71 },
+      { label: "Composure", value: 87 },
+    ],
+  },
+  {
+    name: "Amara Featherstone",
+    number: 11,
+    position: "Forward",
+    nationality: "England",
+    height: "1.68 m",
+    foot: "Left",
+    bio: "The fastest player at the club over thirty metres, timed at 3.94 seconds. Full-backs hate her.",
+    stats: [
+      { label: "Pace", value: 94 },
+      { label: "Dribbling", value: 85 },
+      { label: "Finishing", value: 76 },
+      { label: "Crossing", value: 80 },
+    ],
+  },
+];
